@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18251f">
+  <meta name="description" content="A simple private to-do list that works offline.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Pocket Tasks</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">YOUR DAY, IN YOUR HANDS</p>
+        <h1>Pocket <span>Tasks</span></h1>
+        <p id="today" class="muted"></p>
+      </div>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+    </header>
+
+    <section class="summary">
+      <div>
+        <p class="summary-label">A little progress adds up.</p>
+        <div class="progress-line"><span id="progressBar"></span></div>
+        <p id="progressText" class="summary-foot">0 of 0 completed</p>
+      </div>
+      <div class="ring" id="progressRing"><strong id="percent">0%</strong></div>
+    </section>
+
+    <form id="taskForm" class="add-form">
+      <input id="taskInput" maxlength="120" placeholder="What needs doing?" autocomplete="off" required>
+      <button type="submit" class="add-btn">＋ <span>Add</span></button>
+    </form>
+
+    <section class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="open">To do</button>
+        <button class="filter" data-filter="done">Done</button>
+      </div>
+      <select id="sortSelect" aria-label="Sort tasks">
+        <option value="created">Newest</option>
+        <option value="priority">Priority</option>
+        <option value="due">Due date</option>
+      </select>
+    </section>
+
+    <section class="task-section">
+      <div class="section-heading">
+        <h2 id="listTitle">Your tasks</h2>
+        <span id="taskCount" class="count">0</span>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <div id="emptyState" class="empty">
+        <div class="empty-icon">✦</div>
+        <h3>Room for something great</h3>
+        <p>Add your first task above and make today count.</p>
+      </div>
+    </section>
+    <footer>Private by design · Saved on this device</footer>
+  </main>
+
+  <dialog id="editDialog">
+    <form method="dialog" id="editForm" class="dialog-form">
+      <div class="dialog-head"><h2>Edit task</h2><button class="icon-btn" value="cancel" aria-label="Close">×</button></div>
+      <input id="editTitle" maxlength="120" required>
+      <label>Priority
+        <select id="editPriority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select>
+      </label>
+      <label>Due date <input id="editDue" type="date"></label>
+      <div class="dialog-actions">
+        <button type="button" id="deleteBtn" class="delete-btn">Delete</button>
+        <span></span>
+        <button value="cancel" class="cancel-btn">Cancel</button>
+        <button id="saveEdit" value="default" class="save-btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

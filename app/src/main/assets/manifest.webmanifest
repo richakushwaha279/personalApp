@@ -1,0 +1,11 @@
+{
+  "name": "Pocket Tasks",
+  "short_name": "Pocket Tasks",
+  "description": "A simple private to-do list that works offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5ef",
+  "theme_color": "#18251f",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
